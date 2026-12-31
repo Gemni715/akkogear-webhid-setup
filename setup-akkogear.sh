@@ -21,7 +21,7 @@ KERNEL=="hidraw*", MODE="0666"
 KERNEL=="event*", MODE="0666"'
 RULE_FILE="/etc/udev/rules.d/99-akko.rules"
 if [ "$(cat "$RULE_FILE" 2>/dev/null)" != "$RULE" ]; then
-  printf '%s\n' "$RULE" | sudo tee "$RULE_FILE" >/dev/null || echo "$RULE" > "$RULE_FILE"
+  printf '%s\n' "$RULE" | sudo tee "$RULE_FILE" >/dev/null || echo "$RULE" > "$RULE_FILE" || true
 fi
 sudo udevadm control --reload 2>/dev/null || true
 # Cache da senha do sudo (1 só vez) e aplica sem reiniciar
